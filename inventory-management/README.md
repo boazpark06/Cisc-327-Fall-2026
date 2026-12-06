@@ -64,3 +64,49 @@ app working without a REST client, and calls the same in-memory store.
 ```bash
 pytest
 ```
+
+### Prerequisites
+
+Python 3.11
+pip
+Docker Engine
+Playwright with Chromium
+
+
+### Docker Build
+
+```bash
+docker build -t cisc327-a4 .
+```
+
+### Docker Run
+
+```bash
+docker run --rm -p 5000:5000 cisc327-a4
+```
+
+The app exposes port 5000, and the app can be accessed at http://127.0.0.1:5000 in a browser
+
+### Docker Stop
+
+Press Ctrl+C in the terminal running the container or use the following command: 
+
+```bash
+docker stop <container_id>
+```
+
+### End-to-End Testing
+
+Ensure dependencies are installed.
+
+Start the app locally or in a docker container, then in a separate terminal run:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
+
+Both local and containerized versions run the same E2E tests
+
+### Data Persistence 
+
+The application uses in memory storage when containerized, data does not persist after the container is stopped
