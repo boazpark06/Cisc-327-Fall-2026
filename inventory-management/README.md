@@ -62,7 +62,7 @@ app working without a REST client, and calls the same in-memory store.
 ## Tests
 
 ```bash
-pytest
+python -m pytest --ignore=tests/e2e -v
 ```
 
 ### Prerequisites
@@ -100,6 +100,61 @@ docker stop <container_id>
 Ensure dependencies are installed.
 
 Start the app locally or in a docker container, then in a separate terminal run:
+---
+
+## Assignment 4 - End-to-End Testing and Docker
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Docker Desktop or Docker Engine
+- Playwright with Chromium
+
+### Install Dependencies
+
+From the `inventory-management` directory:
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+### Run E2E Tests Locally
+
+Start the Flask application in one terminal:
+
+```bash
+python run.py
+```
+
+In a separate terminal, run:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
+
+### Build the Docker Image
+
+```bash
+docker build -t cisc327-a4 .
+```
+
+### Run the Docker Container
+
+Stop the local Flask server before starting the container.
+
+```bash
+docker run --rm --name cisc327-a4-container -p 5000:5000 cisc327-a4
+```
+
+The application exposes port 5000 and can be accessed at:
+
+http://127.0.0.1:5000/
+
+### Run E2E Tests Against Docker
+
+With the Docker container running, execute the same Playwright tests from a separate terminal:
 
 ```bash
 python -m pytest tests/e2e -v --headed
@@ -110,3 +165,41 @@ Both local and containerized versions run the same E2E tests
 ### Data Persistence 
 
 The application uses in memory storage when containerized, data does not persist after the container is stopped
+### Stop the Docker Container
+
+```bash
+docker stop cisc327-a4-container
+```
+
+### Docker Hub
+
+The published Docker image supports both AMD64 and ARM64 architectures.
+
+Repository: https://hub.docker.com/r/kunii06/cisc327-a4
+
+To download the published image:
+
+```bash
+docker pull kunii06/cisc327-a4:latest
+```
+
+To run the published image:
+
+```bash
+docker run --rm -p 5000:5000 kunii06/cisc327-a4:latest
+```
+
+### Data Persistence
+
+The application uses in-memory storage. All product, supplier, and transaction data is lost when the application or Docker container stops or restarts. No external database or persistent volume is required.
+
+### Troubleshooting
+
+If port 5000 is already in use, stop the local Flask server before starting Docker. On macOS, AirPlay Receiver may also occupy port 5000 and may need to be temporarily disabled.
+
+To identify processes using port 5000:
+
+```bash
+lsof -nP -iTCP:5000 -sTCP:LISTEN
+```
+
